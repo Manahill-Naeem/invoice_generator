@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Print styles for invoice */
+@media print {
+  .no-print { display: none !important; }
+  main { background: #ffffff !important; }
+  #print-area { box-shadow: none !important; }
+  @page { size: A4; margin: 12mm; }
+}
+
+/* Hide buttons in PDF export - html2canvas */
+.no-print {
+  display: block;
+}
+
+/* Force hide buttons when generating PDF */
+@media print {
+  .no-print,
+  button[class*="no-print"],
+  .p-4.bg-gray-50 .no-print {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
